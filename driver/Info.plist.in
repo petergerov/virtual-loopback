@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>VirtualLoopback</string>
+	<key>CFBundleIdentifier</key>
+	<string>@BUNDLE_ID@</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>VirtualLoopback</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>MacOSX</string>
+	</array>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Virtual Loopback — open-source virtual audio cable for macOS.</string>
+
+	<!-- CFPlugIn wiring: the HAL looks for factories implementing kAudioServerPlugInTypeUUID. -->
+	<key>CFPlugInFactories</key>
+	<dict>
+		<key>12F9C1F6-1473-4624-B5E7-38751CEE4D7F</key>
+		<string>VLB_Create</string>
+	</dict>
+	<key>CFPlugInTypes</key>
+	<dict>
+		<key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key>
+		<array>
+			<string>12F9C1F6-1473-4624-B5E7-38751CEE4D7F</string>
+		</array>
+	</dict>
+
+	<!--
+	  Loopback devices. Add, remove or edit entries, rebuild, reinstall.
+	    Name                (string, required)  name shown in Sound settings / apps
+	    UID                 (string)            stable identifier; keep it unique and never reuse
+	    Channels            (int, 1–64)         default 2
+	    SampleRate          (real)              initial rate: 44100 48000 88200 96000 176400 192000
+	    CanBeDefault        (bool)              may be picked as default input/output (default true)
+	    CanBeDefaultSystem  (bool)              may receive alert/system sounds (default false)
+	    Hidden              (bool)              hide from device lists, reachable by UID only
+	-->
+	<key>VLBDevices</key>
+	<array>
+		<dict>
+			<key>Name</key>
+			<string>Virtual Loopback</string>
+			<key>UID</key>
+			<string>VirtualLoopback_2ch</string>
+			<key>Channels</key>
+			<integer>2</integer>
+			<key>SampleRate</key>
+			<real>48000</real>
+		</dict>
+		<dict>
+			<key>Name</key>
+			<string>Virtual Loopback 16ch</string>
+			<key>UID</key>
+			<string>VirtualLoopback_16ch</string>
+			<key>Channels</key>
+			<integer>16</integer>
+			<key>SampleRate</key>
+			<real>48000</real>
+		</dict>
+	</array>
+</dict>
+</plist>

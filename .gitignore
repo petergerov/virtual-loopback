@@ -1,0 +1,6 @@
+build/
+.DS_Store
+
+# Third-party installer kept locally for reference; not ours to redistribute.
+example/
+.idea/
